@@ -65,11 +65,25 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 0.75rem 1rem 1.5rem;
+  padding: 0.65rem 0.9rem 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    max-width: 820px;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .app-shell {
+    max-width: 900px;
+    padding: 1.15rem 1.75rem 1.5rem;
+  }
 }
 
 body.tv-board-mode .app-shell {
-  max-width: 980px;
+  max-width: 1040px;
 }
 
 /* ==========================================================================
@@ -690,3 +704,73 @@ body.tv-board-mode .app-shell {
   background: var(--accent-pink);
   border-color: var(--accent-pink);
 }
+
+@media (min-width: 768px) {
+  .hero-card {
+    padding: 1.4rem 1.65rem;
+  }
+  .mode-grid {
+    gap: 0.85rem;
+  }
+  .mode-card {
+    padding: 0.85rem 0.75rem;
+  }
+  .deck-scroll-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .deck-chip:nth-child(n+7) {
+    display: flex;
+  }
+  #btn-show-all-decks {
+    display: none !important;
+  }
+  .word-card-stage {
+    min-height: 320px;
+    padding: 2.2rem 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-header {
+    padding: 0.25rem 0 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+  .hero-card {
+    padding: 0.9rem 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+  .family-badge-pill {
+    margin-bottom: 0.45rem;
+    font-size: 0.64rem;
+    padding: 0.2rem 0.55rem;
+  }
+  .game-title {
+    font-size: 1.65rem;
+    margin-bottom: 0.2rem;
+  }
+  .game-sub {
+    font-size: 0.78rem;
+    margin-bottom: 0.65rem;
+  }
+  .mode-grid {
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .mode-card {
+    padding: 0.5rem 0.35rem;
+  }
+  .deck-scroll-grid {
+    gap: 0.45rem;
+    margin-bottom: 0.45rem;
+  }
+  .deck-chip {
+    padding: 0.55rem 0.55rem;
+  }
+  .cta-launch-btn {
+    padding: 0.8rem 1rem;
+    min-height: 48px;
+    font-size: 0.96rem;
+  }
+}
+

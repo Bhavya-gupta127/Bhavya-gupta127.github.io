@@ -1,23 +1,23 @@
 /**
- * PARTYNIGHTS.ONLINE — CFO MONETIZATION & GOOGLE H5 GAMES ADS ENGINE (v1.0)
+ * PARTYNIGHTS.ONLINE — CFO MONETIZATION & GOOGLE H5 GAMES ADS ENGINE (v2.0)
  * =========================================================================
  * Publisher ID: ca-pub-5935694635631350
  *
  * Implements CFO Levers #1 & #3 (Strict Zero-Gameplay-Interruption Policy):
  * 1. Google H5 Games Ad Placement API (`adConfig` + `adBreak`):
- *    - Rewarded Video Unlocker (`type: "reward"`): Unlocks the +100 Card VIP
- *      After-Hours & Chaos Expansion Pack across all 4 games (`Mr. Alien`,
- *      `Wavelength`, `Paranoia: Exposed`, `Secret Dictator`) for 24 hours.
+ *    - Official Google H5 Placement shim (`window.adBreak = window.adConfig = function(o){ adsbygoogle.push(o); }`).
+ *    - Rewarded Video Unlocker (`type: "reward"`): Unlocks the +120 Card VIP
+ *      After-Hours & Chaos Expansion Pack across all PartyNights games for 24 hours.
  *    - Includes an 8-second Sponsor Break + 1-Tap WhatsApp Viral Unlock fallback
  *      whenever Google H5 video inventory is unfilled or ad-blocked.
  *    - Every-3rd-Game-Over Rematch Break (`type: "next"`): Triggers a clean
  *      between-match break only on every 3rd Game Over rematch click.
- * 2. Compact Sticky `320x50` High-Viewability Anchor Banner (`#pn-sticky-anchor-ad`):
- *    - Shown ONLY on Waiting Lobbies, Game Over screens, and the Arcade Hub.
+ * 2. Safe In-Page & Sticky `320x50` High-Viewability Ad Slots:
+ *    - Zero `TagError` ("W" / `availableWidth=0`) exceptions: only pushes `<ins class="adsbygoogle">`
+ *      when the container is visible and `offsetWidth >= 250`.
+ *    - Sleek Native Sponsor / VIP Expansion Banner fallback inside `#ad-container`,
+ *      Game Over ad slots, and `#pn-sticky-anchor-ad` whenever AdSense is unfilled or pending.
  *    - Strictly hidden during active gameplay and on TV/Projector Boards.
- *    - Out-of-flow (`position: fixed`) and auto-collapsed (`display: none`)
- *      until AdSense fills (`ins[data-ad-status="filled"]`), guaranteeing
- *      0px mobile `scrollHeight` impact and zero blank boxes.
  */
 (function () {
   "use strict";
@@ -31,21 +31,32 @@
   // 1. GOOGLE H5 GAMES AD PLACEMENT API SHIM (`adConfig` & `adBreak`)
   // =========================================================================
   window.adsbygoogle = window.adsbygoogle || [];
-  var hasNativeH5AdBreak = typeof window.adBreak === "function";
-  if (!hasNativeH5AdBreak) {
+  var hasH5PlacementScript = !!document.querySelector('script[data-ad-frequency-hint]');
+
+  if (typeof window.adBreak !== "function") {
     window.adBreak = function (o) {
-      if (o && typeof o.adBreakDone === "function") {
+      if (hasH5PlacementScript) {
         try {
-          o.adBreakDone({ breakStatus: "notReady" });
+          window.adsbygoogle.push(o);
+        } catch (_) {}
+      } else if (o && typeof o.adBreakDone === "function") {
+        try {
+          o.adBreakDone({ breakType: o.type || "reward", breakName: o.name || "", breakFormat: "reward", breakStatus: "notReady" });
         } catch (_) {}
       }
     };
   }
   if (typeof window.adConfig !== "function") {
-    window.adConfig = function () {};
+    window.adConfig = function (o) {
+      if (hasH5PlacementScript) {
+        try {
+          window.adsbygoogle.push(o);
+        } catch (_) {}
+      }
+    };
   }
 
-  if (hasNativeH5AdBreak) {
+  if (hasH5PlacementScript) {
     try {
       window.adConfig({
         preloadAdBreaks: "on",
@@ -55,7 +66,7 @@
   }
 
   // =========================================================================
-  // 2. +100 VIP AFTER-HOURS & CHAOS EXPANSION VAULT (ALL 4 GAMES)
+  // 2. +120 VIP AFTER-HOURS & CHAOS EXPANSION VAULT (ALL GAMES)
   // =========================================================================
   var VIP_MR_ALIEN_WORDS = [
     { word: "Drunk Text", hint: "2 AM", reason: "Usually sent at 2 AM and regretted the next morning.", category: "desilife" },
@@ -80,7 +91,7 @@
     { word: "Club VIP Table", hint: "Sparklers", reason: "Waiters parade out holding flaming bottle sparklers.", category: "places" },
     { word: "Lie Detector", hint: "Pulse", reason: "Measures your heart rate and sweat when you try to bluff.", category: "places" },
     { word: "Secret Crush", hint: "Eye Contact", reason: "You look away the exact millisecond they look back at you.", category: "desilife" },
-    { word: " Wingman", hint: "Distraction", reason: "Takes one for the team to keep the strict friend busy.", category: "desilife" },
+    { word: "Wingman", hint: "Distraction", reason: "Takes one for the team to keep the strict friend busy.", category: "desilife" },
     { word: "Afterparty", hint: "4 AM", reason: "Starts in someone's living room after the main venue shuts down.", category: "festivals" },
     { word: "Catfish", hint: "Filter", reason: "Uses someone else's photos or heavy edits on dating apps.", category: "places" },
     { word: "Long Distance", hint: "Time Zones", reason: "Dating through FaceTime calls across two different cities.", category: "desilife" },
@@ -90,7 +101,7 @@
     { word: "Bigg Boss", hint: "Voice", reason: "A booming invisible voice commands everyone in the locked house.", category: "bollywood" },
     { word: "IPL Auction", hint: "Paddle", reason: "Franchise owners raise a table paddle to bid crores in seconds.", category: "cricket" },
     { word: "Super Over", hint: "Six Balls", reason: "Decides a tied match in just 6 balls per team.", category: "cricket" },
-    { word: "Item Song", hint: "Hook Step", reason: "A high-energy Bollywood dance number Everyone copies at weddings.", category: "bollywood" },
+    { word: "Item Song", hint: "Hook Step", reason: "A high-energy Bollywood dance number everyone copies at weddings.", category: "bollywood" },
     { word: "Nepotism", hint: "Surname", reason: "Landing a debut movie launch purely because of a famous family name.", category: "bollywood" }
   ];
 
@@ -130,6 +141,49 @@
     { id: "vip14", category: "awkward", tag: "🔥 VIP After-Hours", q: "Who here acts like the most innocent angel in public but is the biggest instigator in private?" },
     { id: "vip15", category: "spicy", tag: "🔥 VIP After-Hours", q: "Who in this room is most likely to elope in Vegas or Goa on a dare?" },
     { id: "vip16", category: "party", tag: "🔥 VIP After-Hours", q: "Who here is most likely to convince the whole squad to stay out until 5 AM on a work night?" }
+  ];
+
+  var VIP_FACT_OR_CAP_CLAIMS = [
+    {
+      id: "vip_fc01",
+      category: "florida",
+      tag: "🔥 VIP After-Hours",
+      prompt: "A Florida man once called 911 to report himself for driving under the influence of _____.",
+      answer: "too many pancakes",
+      aliases: ["pancakes", "too many pancakes", "syrup"],
+      decoys: ["energy drinks", "cough syrup", "hot sauce", "mouthwash"],
+      factDetail: "He told dispatchers he felt dizzy after a midnight pancake binge and wanted a police escort home."
+    },
+    {
+      id: "vip_fc02",
+      category: "desi",
+      tag: "🔥 VIP After-Hours",
+      prompt: "In 2022, a groom in Uttar Pradesh called off his wedding on stage because the bride failed to recite _____.",
+      answer: "the table of 2",
+      aliases: ["table of 2", "2 multiplication table", "math table"],
+      decoys: ["Gayatri Mantra", "his mother's phone number", "the national anthem", "a Bollywood dialogue"],
+      factDetail: "Suspecting her educational qualifications were exaggerated, he asked her to recite the multiplication table of 2 before exchanging garlands."
+    },
+    {
+      id: "vip_fc03",
+      category: "history",
+      tag: "🔥 VIP After-Hours",
+      prompt: "In 16th-century Europe, wealthy aristocrats hired professional party guests known as _____ to entertain their banquets.",
+      answer: "flatulence artists",
+      aliases: ["flatulence artists", "farters", "le petomane"],
+      decoys: ["professional criers", "wine tasters", "beard braided dancers", "royal insulters"],
+      factDetail: "Historical court records even document King Henry II gifting a manor to 'Roland the Farter' for his annual Christmas court performance."
+    },
+    {
+      id: "vip_fc04",
+      category: "animals",
+      tag: "🔥 VIP After-Hours",
+      prompt: "Dolphins in the wild have been filmed intentionally passing around _____ at parties to enter a trance-like state.",
+      answer: "pufferfish",
+      aliases: ["pufferfish", "puffer fish", "blowfish"],
+      decoys: ["jellyfish", "sea cucumbers", "electric eels", "starfish"],
+      factDetail: "BBC wildlife cameras captured young dolphins gently nudging pufferfish to release small doses of tetrodotoxin, then floating by the surface mesmerized."
+    }
   ];
 
   function isFamilyModeActive() {
@@ -175,14 +229,24 @@
       }
     } catch (_) {}
 
-    // 3. Inject into Mr. Alien custom word merge pool
+    // 3. Inject into Fact or Cap Vault if present
+    try {
+      if (Array.isArray(window.FACT_OR_CAP_VAULT) && !window.__PN_FACTORCAP_VIP_INJECTED__) {
+        window.__PN_FACTORCAP_VIP_INJECTED__ = true;
+        VIP_FACT_OR_CAP_CLAIMS.forEach(function (item) {
+          window.FACT_OR_CAP_VAULT.push(item);
+        });
+      }
+    } catch (_) {}
+
+    // 4. Inject into Mr. Alien custom word merge pool
     try {
       var existingRaw = localStorage.getItem(MR_ALIEN_CUSTOM_KEY);
       var shouldWrite = true;
       if (existingRaw) {
         var parsed = JSON.parse(existingRaw);
         if (parsed && parsed.mode === "replace") {
-          shouldWrite = false; // preserve user's custom replace pack
+          shouldWrite = false;
         }
       }
       if (shouldWrite) {
@@ -206,51 +270,146 @@
     } catch (_) {}
     applyVipPacksToActiveGame();
     closeRewardedModal();
+    refreshAllHouseAdBanners();
     showVipToast(
-      sourceLabel || "🎉 VIP After-Hours Pack Unlocked for 24h! (+100 Bonus Cards Active)"
+      sourceLabel || "🎉 VIP After-Hours Pack Unlocked for 24h! (+120 Bonus Cards Active)"
     );
   }
 
   // =========================================================================
-  // 3. UI STYLES & NON-INTRUSIVE DOM INJECTION (ZERO MOBILE SCROLL IMPACT)
+  // 3. UI STYLES & NON-INTRUSIVE DOM INJECTION (ZERO TAGERROR / ZERO OVERFLOW)
   // =========================================================================
   function injectStyles() {
     if (document.getElementById("pn-ads-engine-styles")) return;
     var style = document.createElement("style");
     style.id = "pn-ads-engine-styles";
     style.textContent = [
-      /* Auto-collapse any legacy unfilled AdSense boxes so they never render 280px blank space */
-      ".google-ad-slot:not(:has(ins[data-ad-status='filled'])),",
-      ".ad-banner-slot:not(:has(ins[data-ad-status='filled'])),",
-      ".ad-slot-wrapper:not(:has(ins[data-ad-status='filled'])),",
-      "#ad-banner-container:not(:has(ins[data-ad-status='filled'])),",
-      "#ad-container:not(:has(ins[data-ad-status='filled'])) {",
-      "  display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: none !important; overflow: hidden !important;",
+      /* Collapse only <ins> elements explicitly marked unfilled by AdSense, never hide the parent before push()! */
+      "ins.adsbygoogle[data-ad-status='unfilled'] {",
+      "  display: none !important; height: 0 !important; min-height: 0 !important;",
       "}",
-      /* Lever 3: Compact Sticky 320x50 Anchor Dock (Only visible when filled & on Lobby/GameOver) */
+      /* Hide setup-screen inline ad wrappers on compact mobile viewports so #screen-setup never overflows 844px */
+      "@media (max-width: 767px) {",
+      "  #ad-slot-setup, #ad-setup-slot, #ad-slot-lobby { display: none !important; }",
+      "}",
+      /* Native House / Sponsor Ad Fallback inside in-page ad slots */
+      ".pn-inpage-ad-active {",
+      "  position: relative;",
+      "  display: flex !important;",
+      "  flex-direction: column;",
+      "  align-items: center;",
+      "  justify-content: center;",
+      "  width: 100%;",
+      "  max-width: 728px;",
+      "  margin: 0.35rem auto !important;",
+      "  padding: 0 !important;",
+      "  min-height: 54px;",
+      "  background: transparent !important;",
+      "  border: none !important;",
+      "  overflow: hidden;",
+      "}",
+      ".pn-inpage-ad-active > ins.adsbygoogle:not([data-ad-status='filled']) {",
+      "  position: absolute !important;",
+      "  top: 0;",
+      "  left: 50%;",
+      "  transform: translateX(-50%);",
+      "  opacity: 0;",
+      "  pointer-events: none;",
+      "}",
+      ".pn-inpage-ad-active > ins.adsbygoogle[data-ad-status='filled'] {",
+      "  position: relative !important;",
+      "  opacity: 1 !important;",
+      "  pointer-events: auto !important;",
+      "}",
+      ".pn-house-ad-banner {",
+      "  display: flex;",
+      "  align-items: center;",
+      "  justify-content: space-between;",
+      "  gap: 10px;",
+      "  width: 100%;",
+      "  max-width: 680px;",
+      "  min-height: 52px;",
+      "  padding: 8px 14px;",
+      "  border-radius: 14px;",
+      "  background: linear-gradient(135deg, rgba(18, 21, 42, 0.96) 0%, rgba(28, 16, 46, 0.96) 100%);",
+      "  border: 1px solid rgba(255, 46, 99, 0.35);",
+      "  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);",
+      "  color: #f8fafc;",
+      "  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;",
+      "  cursor: pointer;",
+      "  text-decoration: none;",
+      "  transition: transform 0.15s ease, border-color 0.2s ease;",
+      "  box-sizing: border-box;",
+      "}",
+      ".pn-house-ad-banner:hover {",
+      "  transform: translateY(-1px);",
+      "  border-color: rgba(255, 46, 99, 0.7);",
+      "}",
+      ".pn-house-ad-left {",
+      "  display: flex;",
+      "  align-items: center;",
+      "  gap: 10px;",
+      "  min-width: 0;",
+      "  text-align: left;",
+      "}",
+      ".pn-house-ad-tag {",
+      "  font-size: 0.6rem;",
+      "  font-weight: 800;",
+      "  text-transform: uppercase;",
+      "  letter-spacing: 0.08em;",
+      "  padding: 3px 7px;",
+      "  border-radius: 6px;",
+      "  background: rgba(255, 46, 99, 0.2);",
+      "  color: #ff6b93;",
+      "  border: 1px solid rgba(255, 46, 99, 0.4);",
+      "  flex-shrink: 0;",
+      "}",
+      ".pn-house-ad-copy {",
+      "  font-size: 0.78rem;",
+      "  font-weight: 700;",
+      "  color: #f1f5f9;",
+      "  white-space: nowrap;",
+      "  overflow: hidden;",
+      "  text-overflow: ellipsis;",
+      "}",
+      ".pn-house-ad-cta {",
+      "  font-size: 0.72rem;",
+      "  font-weight: 800;",
+      "  padding: 6px 12px;",
+      "  border-radius: 999px;",
+      "  background: linear-gradient(135deg, #ff2e63, #a855f7);",
+      "  color: #fff;",
+      "  white-space: nowrap;",
+      "  flex-shrink: 0;",
+      "}",
+      /* Hide fallback house banner automatically if AdSense fills the sibling <ins> */
+      "ins.adsbygoogle[data-ad-status='filled'] ~ .pn-house-ad-banner {",
+      "  display: none !important;",
+      "}",
+      /* Lever 3: Compact Sticky 320x50 Anchor Dock (Only visible on Hub / Allowed Lobby with bottom clearance) */
       "#pn-sticky-anchor-ad {",
       "  position: fixed;",
-      "  bottom: max(4px, env(safe-area-inset-bottom, 4px));",
+      "  bottom: -150px;",
       "  left: 50%;",
       "  transform: translateX(-50%);",
       "  width: 324px;",
-      "  height: 0px;",
+      "  height: 54px;",
       "  opacity: 0;",
       "  pointer-events: none;",
       "  overflow: hidden;",
       "  z-index: 88;",
-      "  background: rgba(12, 14, 28, 0.95);",
-      "  border-radius: 10px;",
-      "  transition: opacity 0.25s ease, height 0.25s ease;",
+      "  background: rgba(12, 14, 28, 0.96);",
+      "  border-radius: 12px;",
+      "  transition: opacity 0.25s ease, bottom 0.25s ease;",
       "  display: flex;",
       "  align-items: center;",
       "  justify-content: center;",
       "}",
       "#pn-sticky-anchor-ad.pn-ad-filled.pn-screen-allowed {",
-      "  height: 54px;",
+      "  bottom: max(6px, env(safe-area-inset-bottom, 6px));",
       "  opacity: 1;",
       "  pointer-events: auto;",
-      "  border: 1px solid rgba(255, 255, 255, 0.14);",
+      "  border: 1px solid rgba(255, 46, 99, 0.35);",
       "  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);",
       "}",
       "body.tv-board-mode #pn-sticky-anchor-ad { display: none !important; }",
@@ -261,17 +420,35 @@
       "  width: 18px;",
       "  height: 18px;",
       "  border-radius: 50%;",
-      "  background: rgba(7, 8, 18, 0.88);",
-      "  color: rgba(255, 255, 255, 0.75);",
-      "  border: 1px solid rgba(255, 255, 255, 0.2);",
+      "  background: rgba(7, 8, 18, 0.9);",
+      "  color: rgba(255, 255, 255, 0.78);",
+      "  border: 1px solid rgba(255, 255, 255, 0.22);",
       "  font-size: 11px;",
       "  line-height: 1;",
       "  cursor: pointer;",
       "  display: flex;",
       "  align-items: center;",
       "  justify-content: center;",
-      "  z-index: 3;",
+      "  z-index: 4;",
       "  padding: 0;",
+      "}",
+      "#pn-sticky-sponsor-fallback {",
+      "  display: flex;",
+      "  align-items: center;",
+      "  justify-content: space-between;",
+      "  width: 100%;",
+      "  height: 100%;",
+      "  padding: 0 24px 0 10px;",
+      "  box-sizing: border-box;",
+      "  cursor: pointer;",
+      "  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;",
+      "  color: #fff;",
+      "  font-size: 0.73rem;",
+      "  font-weight: 700;",
+      "  background: linear-gradient(90deg, rgba(18, 21, 42, 0.98), rgba(35, 16, 52, 0.98));",
+      "}",
+      "ins.adsbygoogle[data-ad-status='filled'] ~ #pn-sticky-sponsor-fallback {",
+      "  display: none !important;",
       "}",
       /* Lever 1: Compact VIP Unlock Button inside Hub & Rules/GameOver */
       ".pn-vip-unlock-btn {",
@@ -303,14 +480,14 @@
       "  color: #10d796;",
       "  box-shadow: none;",
       "}",
-      /* Desktop-only floating VIP pill on Setup/Landing (hidden on <640px so mobile layout is 100% untouched) */
+      /* Desktop-only floating VIP pill on Setup/Landing (hidden on <768px so mobile layout is 100% untouched) */
       "#pn-desktop-vip-fab {",
       "  position: fixed;",
       "  bottom: 16px;",
       "  right: 16px;",
       "  z-index: 84;",
       "}",
-      "@media (max-width: 640px) {",
+      "@media (max-width: 767px) {",
       "  #pn-desktop-vip-fab { display: none !important; }",
       "}",
       "body.tv-board-mode #pn-desktop-vip-fab { display: none !important; }",
@@ -451,9 +628,9 @@
     modal.innerHTML = [
       '<div class="pn-rewarded-card">',
       '  <span class="pn-rewarded-badge">🎬 VIP AFTER-HOURS EXPANSION</span>',
-      '  <h3 style="margin: 0 0 4px; font-size: 1.1rem; font-weight: 800;">Unlock +100 Spicy Party Cards</h3>',
+      '  <h3 style="margin: 0 0 4px; font-size: 1.1rem; font-weight: 800;">Unlock +120 Spicy Party Cards</h3>',
       '  <p style="margin: 0; font-size: 0.78rem; color: #94a3b8; line-height: 1.4;">',
-      "    Unlocks +36 Mr. Alien After-Hours Words, +32 Wavelength Spicy Spectrums &amp; +32 Paranoia Midnight Questions for 24 hours!",
+      "    Unlocks After-Hours Words, Spicy Spectrums, Midnight Paranoia &amp; Bizarre Fact or Cap Claims across all PartyNights games for 24h!",
       "  </p>",
       '  <div class="pn-rewarded-timer-ring" id="pn-rewarded-countdown">8s</div>',
       '  <div id="pn-rewarded-ad-slot-wrap" style="min-height: 0; margin: 6px 0; overflow: hidden;"></div>',
@@ -474,7 +651,7 @@
 
     document.getElementById("pn-btn-wa-instant-unlock").addEventListener("click", function () {
       var shareText =
-        "🎮 Play Mr. Alien, Secret Dictator, Wavelength & Paranoia free with zero downloads on https://partynights.online !";
+        "🎮 Play Mr. Alien, Secret Dictator, Wavelength, Paranoia, Charades Rush & Fact or Cap free with zero downloads on https://partynights.online !";
       if (navigator.share) {
         navigator
           .share({
@@ -490,12 +667,12 @@
           "noopener"
         );
       }
-      grantVipUnlock24h("🎉 VIP Pack Unlocked via Squad Share! (+100 Cards Active)");
+      grantVipUnlock24h("🎉 VIP Pack Unlocked via Squad Share! (+120 Cards Active)");
     });
 
     document.getElementById("pn-btn-claim-countdown").addEventListener("click", function () {
       if (!this.disabled) {
-        grantVipUnlock24h("🎉 VIP After-Hours Pack Unlocked for 24h! (+100 Cards Active)");
+        grantVipUnlock24h("🎉 VIP After-Hours Pack Unlocked for 24h! (+120 Cards Active)");
       }
     });
 
@@ -516,10 +693,9 @@
       claimBtn.textContent = "⏳ Unlocking VIP Pack in " + remaining + "s...";
     }
 
-    // Try rendering a responsive display ad inside the modal if width >= 300
     try {
       var wrap = document.getElementById("pn-rewarded-ad-slot-wrap");
-      if (wrap && !wrap.querySelector("ins.adsbygoogle") && wrap.offsetWidth >= 300) {
+      if (wrap && !wrap.querySelector("ins.adsbygoogle") && wrap.offsetWidth >= 280) {
         var ins = document.createElement("ins");
         ins.className = "adsbygoogle";
         ins.style.display = "inline-block";
@@ -543,7 +719,7 @@
         if (claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("ready");
-          claimBtn.textContent = "🎉 Claim +100 VIP Spicy Cards Now →";
+          claimBtn.textContent = "🎉 Claim +120 VIP Spicy Cards Now →";
         }
       }
     }, 1000);
@@ -559,7 +735,7 @@
     if (isFamilyModeActive()) return;
     if (isVipUnlocked()) {
       applyVipPacksToActiveGame();
-      showVipToast("✨ VIP After-Hours Pack (+100 Cards) is already unlocked & active!");
+      showVipToast("✨ VIP After-Hours Pack (+120 Cards) is already unlocked & active!");
       return;
     }
 
@@ -584,7 +760,7 @@
           if (typeof showAdFn === "function") showAdFn();
         },
         adViewed: function () {
-          grantVipUnlock24h("🎉 VIP After-Hours Pack Unlocked! (+100 Cards Active)");
+          grantVipUnlock24h("🎉 VIP After-Hours Pack Unlocked! (+120 Cards Active)");
         },
         adDismissed: function () {
           showVipToast("⚠️ Watch the full clip or share on WhatsApp to unlock VIP cards.");
@@ -608,7 +784,167 @@
   }
 
   // =========================================================================
-  // 5. LEVER 3: COMPACT STICKY 320x50 ANCHOR BANNER (LOBBY & GAME OVER ONLY)
+  // 5. SAFE IN-PAGE AD SLOTS + NATIVE HOUSE SPONSOR FALLBACK
+  // =========================================================================
+  function buildHouseBannerHTML() {
+    var unlocked = isVipUnlocked();
+    return [
+      '<div class="pn-house-ad-left">',
+      '  <span class="pn-house-ad-tag">SPONSORED</span>',
+      '  <span class="pn-house-ad-copy">' +
+        (unlocked
+          ? "✨ VIP After-Hours Expansion Active (+120 Bonus Cards Unlocked)"
+          : "🎬 Unlock +120 Spicy VIP Cards Across All 6 Games (Free 24h Pass)") +
+        "</span>",
+      "</div>",
+      '<span class="pn-house-ad-cta">' + (unlocked ? "Active ✓" : "Unlock Free →") + "</span>"
+    ].join("");
+  }
+
+  function refreshAllHouseAdBanners() {
+    var banners = document.querySelectorAll(".pn-house-ad-banner");
+    for (var i = 0; i < banners.length; i++) {
+      banners[i].innerHTML = buildHouseBannerHTML();
+    }
+    var stickyFallback = document.getElementById("pn-sticky-sponsor-fallback");
+    if (stickyFallback) {
+      stickyFallback.innerHTML = isVipUnlocked()
+        ? '<span>✨ <strong>VIP Pack Active</strong> (+120 Cards Unlocked)</span><span style="color:#10d796;font-weight:800;">Active ✓</span>'
+        : '<span><strong style="color:#ff6b93;">SPONSORED</strong> • Unlock +120 VIP Cards</span><span style="background:#ff2e63;padding:3px 8px;border-radius:99px;font-size:0.66rem;font-weight:800;">FREE →</span>';
+    }
+  }
+
+  function stripHiddenUnpushedIns() {
+    var allIns = document.querySelectorAll("ins.adsbygoogle");
+    for (var i = 0; i < allIns.length; i++) {
+      var ins = allIns[i];
+      if (!ins.getAttribute("data-adsbygoogle-status") && !ins.dataset.pnPushed) {
+        if (!ins.offsetParent || ins.offsetWidth < 250) {
+          var parent = ins.parentNode;
+          if (parent) {
+            parent.dataset.pnDeferredSlot = ins.getAttribute("data-ad-slot") || "auto";
+            parent.removeChild(ins);
+          }
+        }
+      }
+    }
+  }
+
+  function initVisibleInPageAdSlots() {
+    stripHiddenUnpushedIns();
+
+    var wlBanner = document.getElementById("ad-banner-container");
+    if (wlBanner) {
+      var wlSetup = document.getElementById("screen-setup");
+      var wlSummary = document.getElementById("screen-summary");
+      var wlAllowed =
+        !isFamilyModeActive() &&
+        !document.body.classList.contains("tv-board-mode") &&
+        ((wlSetup && wlSetup.classList.contains("active")) ||
+          (wlSummary && wlSummary.classList.contains("active")));
+      if (!wlAllowed) {
+        wlBanner.style.display = "none";
+        wlBanner.classList.remove("pn-inpage-ad-active");
+      }
+    }
+
+    if (isFamilyModeActive() || isActiveGameplayScreen() || document.body.classList.contains("tv-board-mode")) {
+      return;
+    }
+
+    var selectors = [
+      "#ad-container",
+      "#ad-banner-container",
+      "#ad-gameover-slot",
+      "#ad-slot-gameover",
+      "#ad-slot-setup",
+      "#ad-setup-slot",
+      "#ad-slot-lobby"
+    ];
+    var slots = document.querySelectorAll(selectors.join(","));
+    var isMobile = window.innerWidth < 768;
+
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      if (!slot) continue;
+
+      if (slot.id === "ad-banner-container") {
+        var sSetup = document.getElementById("screen-setup");
+        var sSummary = document.getElementById("screen-summary");
+        if (
+          !(sSetup && sSetup.classList.contains("active")) &&
+          !(sSummary && sSummary.classList.contains("active"))
+        ) {
+          continue;
+        }
+      }
+
+      // Keep setup-screen inline slots hidden on compact mobile so setup screens stay 100% single-viewport
+      var isSetupInline =
+        slot.id === "ad-slot-setup" || slot.id === "ad-setup-slot" || slot.id === "ad-slot-lobby";
+      if (isMobile && isSetupInline) {
+        continue;
+      }
+
+      // Check if slot is inside a `.screen` that is not currently `.active`
+      var parentScreen = slot.closest(".screen");
+      if (parentScreen && !parentScreen.classList.contains("active")) {
+        continue;
+      }
+
+      // Activate container cleanly
+      slot.style.display = "flex";
+      slot.classList.add("pn-inpage-ad-active");
+
+      // Inject native Sponsor / VIP fallback banner if not already present
+      if (!slot.querySelector(".pn-house-ad-banner")) {
+        var houseBanner = document.createElement("div");
+        houseBanner.className = "pn-house-ad-banner";
+        houseBanner.setAttribute("role", "button");
+        houseBanner.setAttribute("tabindex", "0");
+        houseBanner.innerHTML = buildHouseBannerHTML();
+        houseBanner.addEventListener("click", function (e) {
+          e.preventDefault();
+          triggerRewardedUnlock();
+        });
+        slot.appendChild(houseBanner);
+      }
+
+      // Safely create & push Google AdSense <ins> ONLY when visible and width >= 250px (prevents TagError "W" / "Vl")
+      if (slot.offsetParent !== null && slot.offsetWidth >= 250 && !slot.dataset.pnSlotPushed) {
+        var ins = slot.querySelector("ins.adsbygoogle");
+        var targetW = Math.max(250, Math.min(slot.offsetWidth - 4, 728));
+        if (!ins) {
+          ins = document.createElement("ins");
+          ins.className = "adsbygoogle";
+          ins.setAttribute("data-ad-client", PUB_ID);
+          if (slot.dataset.pnDeferredSlot && slot.dataset.pnDeferredSlot !== "auto") {
+            ins.setAttribute("data-ad-slot", slot.dataset.pnDeferredSlot);
+          }
+          slot.insertBefore(ins, slot.firstChild);
+        }
+        if (!ins.getAttribute("data-adsbygoogle-status") && !ins.dataset.pnPushed) {
+          ins.style.display = "inline-block";
+          ins.style.width = targetW + "px";
+          ins.style.height = "54px";
+          ins.removeAttribute("data-full-width-responsive");
+          ins.setAttribute("data-ad-format", "horizontal");
+          if (ins.offsetWidth >= 250) {
+            ins.dataset.pnPushed = "1";
+            slot.dataset.pnSlotPushed = "1";
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (_) {}
+          }
+        } else {
+          slot.dataset.pnSlotPushed = "1";
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // 6. LEVER 3: COMPACT STICKY 320x50 ANCHOR BANNER (HUB & SAFE LOBBIES)
   // =========================================================================
   var stickyDismissed = false;
   var stickyPushed = false;
@@ -626,33 +962,29 @@
     closeBtn.type = "button";
     closeBtn.title = "Dismiss Sponsor Banner";
     closeBtn.textContent = "×";
-    closeBtn.addEventListener("click", function () {
+    closeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
       stickyDismissed = true;
       bar.classList.remove("pn-screen-allowed", "pn-ad-filled");
       bar.style.display = "none";
     });
 
-    var ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "inline-block";
-    ins.style.width = "320px";
-    ins.style.height = "50px";
-    ins.setAttribute("data-ad-client", PUB_ID);
+    var fallback = document.createElement("div");
+    fallback.id = "pn-sticky-sponsor-fallback";
+    fallback.setAttribute("role", "button");
+    fallback.innerHTML = isVipUnlocked()
+      ? '<span>✨ <strong>VIP Pack Active</strong> (+120 Cards Unlocked)</span><span style="color:#10d796;font-weight:800;">Active ✓</span>'
+      : '<span><strong style="color:#ff6b93;">SPONSORED</strong> • Unlock +120 VIP Cards</span><span style="background:#ff2e63;padding:3px 8px;border-radius:99px;font-size:0.66rem;font-weight:800;">FREE →</span>';
+    fallback.addEventListener("click", function () {
+      triggerRewardedUnlock();
+    });
 
     bar.appendChild(closeBtn);
-    bar.appendChild(ins);
+    bar.appendChild(fallback);
     document.body.appendChild(bar);
 
-    // Observe when AdSense marks `data-ad-status="filled"` so we never show an empty box
-    var attrObserver = new MutationObserver(function () {
-      var status = ins.getAttribute("data-ad-status");
-      if (status === "filled") {
-        bar.classList.add("pn-ad-filled");
-      } else if (status === "unfilled") {
-        bar.classList.remove("pn-ad-filled");
-      }
-    });
-    attrObserver.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    // Always mark bar ready to display on allowed screens (either AdSense filled creative or Sponsor Fallback)
+    bar.classList.add("pn-ad-filled");
 
     return bar;
   }
@@ -667,7 +999,8 @@
       "screen-paranoia",
       "screen-poll",
       "screen-countdown",
-      "screen-play"
+      "screen-play",
+      "screen-round-results"
     ];
     for (var i = 0; i < gameplayIds.length; i++) {
       var el = document.getElementById(gameplayIds[i]);
@@ -676,40 +1009,44 @@
     return false;
   }
 
-  function isLobbyOrGameOverActive() {
+  function hasBottomClearanceForSticky() {
+    // On Arcade Hub, sticky bar or in-page #ad-container is present; if #ad-container is visible, we don't need duplicate sticky bar on mobile
+    if (document.getElementById("ad-container")) {
+      return window.innerWidth >= 768;
+    }
+    // Check if the active screen has any primary CTA button within the bottom 66px of the viewport
+    var activeScreen = document.querySelector(".screen.active");
+    if (!activeScreen) return true;
+    var ctas = activeScreen.querySelectorAll(".btn-primary, .btn-cta, #btn-start-game, #btn-create-room");
+    var limitY = window.innerHeight - 64;
+    for (var i = 0; i < ctas.length; i++) {
+      var r = ctas[i].getBoundingClientRect();
+      if (r.height > 0 && r.bottom > limitY) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function isStickyAllowedOnCurrentScreen() {
+    if (isFamilyModeActive()) return false;
     if (isActiveGameplayScreen()) return false;
     if (document.body.classList.contains("tv-board-mode")) return false;
 
-    // Never show fixed bottom sticky bar on Game Over screen because Play Again / Edit Setup buttons sit at the bottom of Game Over
     var gameOver = document.getElementById("screen-gameover");
     if (gameOver && gameOver.classList.contains("active")) return false;
 
-    // 0. Arcade Hub Main Stage (Central Arcade Hub)
-    if (document.querySelector(".arcade-stage") || document.getElementById("ad-container")) return true;
+    if (!hasBottomClearanceForSticky()) return false;
 
-    // 1. Secret Dictator Waiting Lobby or Setup
-    var sdLobby = document.getElementById("screen-lobby") || document.getElementById("screen-setup");
-    if (sdLobby && sdLobby.classList.contains("active")) return true;
+    // 1. Arcade Hub
+    if (document.querySelector(".arcade-stage")) return true;
 
-    // 2. Mr. Alien Online Waiting Lobby or Setup
-    var maSetup = document.getElementById("screen-setup");
-    if (maSetup && maSetup.classList.contains("active")) return true;
-    var maLobby = document.getElementById("online-lobby-box") || document.getElementById("online-lobby-panel");
-    if (maLobby && maLobby.offsetParent !== null) return true;
-
-    // 3. Paranoia Multi-Phone Room Lobby or Setup
-    var paLobby = document.getElementById("multi-room-lobby") || document.getElementById("room-host-banner");
-    if (paLobby && paLobby.offsetParent !== null) return true;
-
-    // 4. Wavelength TV/Room Setup Card open or Setup screen
-    var wvSetup = document.getElementById("screen-setup");
-    if (wvSetup && wvSetup.classList.contains("active")) return true;
-    var wvLobby = document.getElementById("tv-room-card");
-    if (wvLobby && wvLobby.offsetParent !== null) return true;
-
-    // 5. Landing screens across all games
+    // 2. Landing / Setup / Waiting Lobby screens
     var landing = document.getElementById("screen-landing");
     if (landing && landing.classList.contains("active")) return true;
+
+    var setup = document.getElementById("screen-setup") || document.getElementById("screen-lobby");
+    if (setup && setup.classList.contains("active")) return true;
 
     return false;
   }
@@ -722,7 +1059,10 @@
     var gameOverEl = document.getElementById("screen-gameover");
     var inGameOver = !!(gameOverEl && gameOverEl.classList.contains("active"));
 
-    // Desktop floating VIP pill: show on Landing/Setup/Lobby, hide during active gameplay & on Game Over so it never overlaps Play Again
+    // Initialize visible in-page ad slots (Hub #ad-container, Game Over slots, Desktop Setup slots)
+    initVisibleInPageAdSlots();
+
+    // Desktop floating VIP pill: show on Landing/Setup/Lobby, hide during active gameplay & on Game Over
     var fab = document.getElementById("pn-desktop-vip-fab");
     if (fab) {
       var desiredDisplay = isFamilyModeActive() || inGameplay || inGameOver ? "none" : "";
@@ -738,19 +1078,27 @@
       return;
     }
 
-    var allowed = isLobbyOrGameOverActive();
+    var allowed = isStickyAllowedOnCurrentScreen();
     if (bar.classList.contains("pn-screen-allowed") !== allowed) {
       bar.classList.toggle("pn-screen-allowed", allowed);
     }
 
-    if (allowed && !stickyPushed) {
+    if (allowed && !stickyPushed && window.innerWidth >= 320 && bar.offsetWidth >= 300) {
       var ins = bar.querySelector("ins.adsbygoogle");
-      if (
-        ins &&
-        !ins.getAttribute("data-adsbygoogle-status") &&
-        window.innerWidth >= 320
-      ) {
+      if (!ins) {
+        ins = document.createElement("ins");
+        ins.className = "adsbygoogle";
+        ins.style.display = "inline-block";
+        ins.style.width = "320px";
+        ins.style.height = "50px";
+        ins.setAttribute("data-ad-client", PUB_ID);
+        ins.setAttribute("data-ad-format", "horizontal");
+        ins.setAttribute("data-full-width-responsive", "false");
+        bar.insertBefore(ins, bar.querySelector("#pn-sticky-sponsor-fallback"));
+      }
+      if (ins && !ins.getAttribute("data-adsbygoogle-status") && ins.offsetWidth >= 300) {
         stickyPushed = true;
+        ins.dataset.pnPushed = "1";
         try {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         } catch (_) {}
@@ -759,7 +1107,7 @@
   }
 
   // =========================================================================
-  // 6. EVERY-3RD-GAME-OVER REMATCH INTERSTITIAL (`type: "next"`)
+  // 7. EVERY-3RD-GAME-OVER REMATCH INTERSTITIAL (`type: "next"`)
   // =========================================================================
   var lastGameOverSeen = false;
 
@@ -776,7 +1124,6 @@
   }
 
   function wireRematchInterstitialHook() {
-    if (!hasNativeH5AdBreak) return;
     var rematchBtnIds = [
       "btn-play-again",
       "btn-gameover-again",
@@ -806,15 +1153,15 @@
   }
 
   // =========================================================================
-  // 7. INJECT VIP UNLOCK TRIGGERS INTO HUB, RULES MODALS & GAME OVER
+  // 8. INJECT VIP UNLOCK TRIGGERS INTO HUB, RULES MODALS & DESKTOP FAB
   // =========================================================================
   function createVipButtonElement() {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pn-vip-unlock-btn" + (isVipUnlocked() ? " is-unlocked" : "");
     btn.innerHTML = isVipUnlocked()
-      ? "<span>✨</span><span>VIP +100 Spicy Pack Active (24h)</span>"
-      : "<span>🎬</span><span>Unlock +100 VIP Spicy Cards (Free Ad)</span>";
+      ? "<span>✨</span><span>VIP +120 Spicy Pack Active (24h)</span>"
+      : "<span>🎬</span><span>Unlock +120 VIP Spicy Cards (Free Ad)</span>";
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -829,14 +1176,14 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("is-unlocked", unlocked);
       btns[i].innerHTML = unlocked
-        ? "<span>✨</span><span>VIP +100 Spicy Pack Active (24h)</span>"
-        : "<span>🎬</span><span>Unlock +100 VIP Spicy Cards (Free Ad)</span>";
+        ? "<span>✨</span><span>VIP +120 Spicy Pack Active (24h)</span>"
+        : "<span>🎬</span><span>Unlock +120 VIP Spicy Cards (Free Ad)</span>";
     }
     var hubSlot = document.querySelector(".coming-soon-slot[data-pn-vip-mounted='1']");
     if (hubSlot) {
       hubSlot.innerHTML = unlocked
-        ? '<div style="display:flex;align-items:center;gap:0.5rem;"><span class="slot-pill" style="background:rgba(16,215,150,0.2);color:#10d796;">✨ VIP Active</span><span>+100 After-Hours Cards unlocked across all 4 games!</span></div>'
-        : '<div style="display:flex;align-items:center;gap:0.5rem;"><span class="slot-pill">🎬 VIP Pack</span><span>Tap to unlock +100 Spicy Cards (Free 15s Ad) →</span></div>';
+        ? '<div style="display:flex;align-items:center;gap:0.5rem;"><span class="slot-pill" style="background:rgba(16,215,150,0.2);color:#10d796;">✨ VIP Active</span><span>+120 After-Hours Cards unlocked across all 6 games!</span></div>'
+        : '<div style="display:flex;align-items:center;gap:0.5rem;"><span class="slot-pill">🎬 VIP Pack</span><span>Tap to unlock +120 Spicy Cards (Free 8s Sponsor Break) →</span></div>';
     }
   }
 
@@ -845,10 +1192,12 @@
       var existingFab = document.getElementById("pn-desktop-vip-fab");
       if (existingFab) existingFab.style.display = "none";
       var btns = document.querySelectorAll(".pn-vip-unlock-btn");
-      btns.forEach(function (b) { b.style.display = "none"; });
+      btns.forEach(function (b) {
+        b.style.display = "none";
+      });
       return;
     }
-    // A. On Arcade Hub (`partynights.online/`): turn `.coming-soon-slot` into a 1-line clickable VIP Unlocker (0px height/word bloat)
+
     var hubSlot = document.querySelector(".coming-soon-slot");
     if (hubSlot && !hubSlot.dataset.pnVipMounted) {
       hubSlot.dataset.pnVipMounted = "1";
@@ -861,7 +1210,6 @@
       updateAllVipButtonsUI();
     }
 
-    // B. Inside Rules / How-To-Play Modals (`#modal-rules`, `#modal-how-to-play`) across all 4 games
     var modals = ["modal-rules", "modal-how-to-play"];
     modals.forEach(function (mId) {
       var m = document.getElementById(mId);
@@ -876,7 +1224,6 @@
       }
     });
 
-    // C. Desktop-only floating VIP pill (hidden on <640px mobile via CSS)
     if (!document.getElementById("pn-desktop-vip-fab") && !hubSlot) {
       var fab = document.createElement("div");
       fab.id = "pn-desktop-vip-fab";
@@ -892,6 +1239,10 @@
     ensureStickyAnchorBanner();
     wireRematchInterstitialHook();
     syncAdVisibilityByScreen();
+
+    window.addEventListener("resize", function () {
+      syncAdVisibilityByScreen();
+    });
 
     var syncTimer = null;
     var bodyObserver = new MutationObserver(function (mutations) {
