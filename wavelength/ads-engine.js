@@ -26,9 +26,9 @@
   // Optional 10-digit Display Ad Unit Slot IDs from AdSense -> Ads -> By ad unit -> Display ads.
   // Once created in AdSense console, paste the 10-digit numeric ID(s) here (or set window.PN_AD_SLOTS).
   var AD_SLOTS = window.PN_AD_SLOTS || {
-    banner: "",   // e.g. "1234567890" (Horizontal / Responsive Display unit)
-    gameover: "", // e.g. "1234567890"
-    sticky: ""    // e.g. "1234567890" (320x50 Anchor / Display unit)
+    banner: "6252550056",   // PartyNights_Banner_Horizontal (AdSense Display unit)
+    gameover: "6252550056", // PartyNights_Banner_Horizontal
+    sticky: "8811089770"    // PartyNights_Sticky_320x50 (AdSense 320x50 Anchor / Display unit)
   };
   var VIP_STORAGE_KEY = "pn_vip_afterhours_unlock_until_v1";
   var MATCH_COUNT_KEY = "pn_completed_matches_session_v1";
