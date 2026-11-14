@@ -23,6 +23,13 @@
   "use strict";
 
   var PUB_ID = "ca-pub-5935694635631350";
+  // Optional 10-digit Display Ad Unit Slot IDs from AdSense -> Ads -> By ad unit -> Display ads.
+  // Once created in AdSense console, paste the 10-digit numeric ID(s) here (or set window.PN_AD_SLOTS).
+  var AD_SLOTS = window.PN_AD_SLOTS || {
+    banner: "",   // e.g. "1234567890" (Horizontal / Responsive Display unit)
+    gameover: "", // e.g. "1234567890"
+    sticky: ""    // e.g. "1234567890" (320x50 Anchor / Display unit)
+  };
   var VIP_STORAGE_KEY = "pn_vip_afterhours_unlock_until_v1";
   var MATCH_COUNT_KEY = "pn_completed_matches_session_v1";
   var MR_ALIEN_CUSTOM_KEY = "mr_alien_custom_word_pool_v1";
@@ -292,7 +299,7 @@
       "@media (max-width: 767px) {",
       "  #ad-slot-setup, #ad-setup-slot, #ad-slot-lobby { display: none !important; }",
       "}",
-      /* Native House / Sponsor Ad Fallback inside in-page ad slots */
+      /* Native House / Sponsor Ad Fallback inside in-page ad slots (100% AdSense Active View compliant: <ins> is always opacity:1 and unobstructed) */
       ".pn-inpage-ad-active {",
       "  position: relative;",
       "  display: flex !important;",
@@ -308,21 +315,14 @@
       "  border: none !important;",
       "  overflow: hidden;",
       "}",
-      ".pn-inpage-ad-active > ins.adsbygoogle:not([data-ad-status='filled']) {",
-      "  position: absolute !important;",
-      "  top: 0;",
-      "  left: 50%;",
-      "  transform: translateX(-50%);",
-      "  opacity: 0;",
-      "  pointer-events: none;",
-      "}",
-      ".pn-inpage-ad-active > ins.adsbygoogle[data-ad-status='filled'] {",
+      ".pn-inpage-ad-active > ins.adsbygoogle {",
       "  position: relative !important;",
       "  opacity: 1 !important;",
       "  pointer-events: auto !important;",
+      "  flex-shrink: 0;",
       "}",
       ".pn-house-ad-banner {",
-      "  display: flex;",
+      "  display: none;",
       "  align-items: center;",
       "  justify-content: space-between;",
       "  gap: 10px;",
@@ -340,6 +340,19 @@
       "  text-decoration: none;",
       "  transition: transform 0.15s ease, border-color 0.2s ease;",
       "  box-sizing: border-box;",
+      "}",
+      /* Collapse <ins> ONLY after Google marks it unfilled (official AdSense CSS pattern) or when ad-blocker blocks script */
+      "ins.adsbygoogle[data-ad-status='unfilled'],",
+      ".pn-ad-fallback-ready > ins.adsbygoogle:not([data-ad-status='filled']) {",
+      "  display: none !important;",
+      "}",
+      /* Show native house banner ONLY when AdSense explicitly marks <ins> unfilled or when ad script is blocked (.pn-ad-fallback-ready) */
+      "ins.adsbygoogle[data-ad-status='unfilled'] ~ .pn-house-ad-banner,",
+      ".pn-inpage-ad-active.pn-ad-fallback-ready > .pn-house-ad-banner {",
+      "  display: flex;",
+      "}",
+      "ins.adsbygoogle[data-ad-status='filled'] ~ .pn-house-ad-banner {",
+      "  display: none !important;",
       "}",
       ".pn-house-ad-banner:hover {",
       "  transform: translateY(-1px);",
@@ -382,10 +395,6 @@
       "  white-space: nowrap;",
       "  flex-shrink: 0;",
       "}",
-      /* Hide fallback house banner automatically if AdSense fills the sibling <ins> */
-      "ins.adsbygoogle[data-ad-status='filled'] ~ .pn-house-ad-banner {",
-      "  display: none !important;",
-      "}",
       /* Lever 3: Compact Sticky 320x50 Anchor Dock (Only visible on Hub / Allowed Lobby with bottom clearance) */
       "#pn-sticky-anchor-ad {",
       "  position: fixed;",
@@ -404,6 +413,11 @@
       "  display: flex;",
       "  align-items: center;",
       "  justify-content: center;",
+      "}",
+      "#pn-sticky-anchor-ad > ins.adsbygoogle {",
+      "  flex-shrink: 0;",
+      "  width: 320px !important;",
+      "  height: 50px !important;",
       "}",
       "#pn-sticky-anchor-ad.pn-ad-filled.pn-screen-allowed {",
       "  bottom: max(6px, env(safe-area-inset-bottom, 6px));",
@@ -433,7 +447,7 @@
       "  padding: 0;",
       "}",
       "#pn-sticky-sponsor-fallback {",
-      "  display: flex;",
+      "  display: none;",
       "  align-items: center;",
       "  justify-content: space-between;",
       "  width: 100%;",
@@ -446,6 +460,10 @@
       "  font-size: 0.73rem;",
       "  font-weight: 700;",
       "  background: linear-gradient(90deg, rgba(18, 21, 42, 0.98), rgba(35, 16, 52, 0.98));",
+      "}",
+      "ins.adsbygoogle[data-ad-status='unfilled'] ~ #pn-sticky-sponsor-fallback,",
+      "#pn-sticky-anchor-ad.pn-ad-fallback-ready > #pn-sticky-sponsor-fallback {",
+      "  display: flex;",
       "}",
       "ins.adsbygoogle[data-ad-status='filled'] ~ #pn-sticky-sponsor-fallback {",
       "  display: none !important;",
@@ -814,15 +832,36 @@
     }
   }
 
+  function scheduleAdFallbackCheck(containerEl, insEl) {
+    if (!containerEl || containerEl.dataset.pnFallbackScheduled) return;
+    containerEl.dataset.pnFallbackScheduled = "1";
+    // Fast fallback if an ad-blocker blocked pagead2/adsbygoogle.js completely
+    setTimeout(function () {
+      if (!insEl || (!insEl.getAttribute("data-ad-status") && !(window.adsbygoogle && window.adsbygoogle.loaded))) {
+        containerEl.classList.add("pn-ad-fallback-ready");
+      }
+    }, 1500);
+    // Secondary safety net if DoubleClick ad request finishes/blocks without setting data-ad-status='filled'
+    setTimeout(function () {
+      if (!insEl || !insEl.getAttribute("data-ad-status")) {
+        containerEl.classList.add("pn-ad-fallback-ready");
+      }
+    }, 2800);
+  }
+
   function stripHiddenUnpushedIns() {
     var allIns = document.querySelectorAll("ins.adsbygoogle");
     for (var i = 0; i < allIns.length; i++) {
       var ins = allIns[i];
       if (!ins.getAttribute("data-adsbygoogle-status") && !ins.dataset.pnPushed) {
-        if (!ins.offsetParent || ins.offsetWidth < 250) {
-          var parent = ins.parentNode;
+        var parent = ins.parentNode;
+        // Only defer <ins> if its parent container is hidden or narrower than 250px
+        if (!parent || !parent.offsetParent || parent.offsetWidth < 250) {
           if (parent) {
             parent.dataset.pnDeferredSlot = ins.getAttribute("data-ad-slot") || "auto";
+            if (ins.getAttribute("data-adtest")) {
+              parent.dataset.pnDeferredAdtest = ins.getAttribute("data-adtest");
+            }
             parent.removeChild(ins);
           }
         }
@@ -914,14 +953,24 @@
       if (slot.offsetParent !== null && slot.offsetWidth >= 250 && !slot.dataset.pnSlotPushed) {
         var ins = slot.querySelector("ins.adsbygoogle");
         var targetW = Math.max(250, Math.min(slot.offsetWidth - 4, 728));
+        var isGameOverSlot = slot.id === "ad-gameover-slot" || slot.id === "ad-slot-gameover";
+        var configuredSlot = isGameOverSlot ? (AD_SLOTS.gameover || AD_SLOTS.banner) : AD_SLOTS.banner;
         if (!ins) {
           ins = document.createElement("ins");
           ins.className = "adsbygoogle";
           ins.setAttribute("data-ad-client", PUB_ID);
-          if (slot.dataset.pnDeferredSlot && slot.dataset.pnDeferredSlot !== "auto") {
-            ins.setAttribute("data-ad-slot", slot.dataset.pnDeferredSlot);
-          }
           slot.insertBefore(ins, slot.firstChild);
+        }
+        var resolvedSlot =
+          ins.getAttribute("data-ad-slot") ||
+          (slot.dataset.pnDeferredSlot && slot.dataset.pnDeferredSlot !== "auto" ? slot.dataset.pnDeferredSlot : "") ||
+          configuredSlot ||
+          "";
+        if (resolvedSlot && /^\d+$/.test(String(resolvedSlot).trim())) {
+          ins.setAttribute("data-ad-slot", String(resolvedSlot).trim());
+        }
+        if (slot.dataset.pnDeferredAdtest && !ins.getAttribute("data-adtest")) {
+          ins.setAttribute("data-adtest", slot.dataset.pnDeferredAdtest);
         }
         if (!ins.getAttribute("data-adsbygoogle-status") && !ins.dataset.pnPushed) {
           ins.style.display = "inline-block";
@@ -935,9 +984,11 @@
             try {
               (window.adsbygoogle = window.adsbygoogle || []).push({});
             } catch (_) {}
+            scheduleAdFallbackCheck(slot, ins);
           }
         } else {
           slot.dataset.pnSlotPushed = "1";
+          scheduleAdFallbackCheck(slot, ins);
         }
       }
     }
@@ -1092,8 +1143,10 @@
         ins.style.width = "320px";
         ins.style.height = "50px";
         ins.setAttribute("data-ad-client", PUB_ID);
-        ins.setAttribute("data-ad-format", "horizontal");
-        ins.setAttribute("data-full-width-responsive", "false");
+        var stickySlot = AD_SLOTS.sticky || AD_SLOTS.banner || "";
+        if (stickySlot && /^\d+$/.test(String(stickySlot).trim())) {
+          ins.setAttribute("data-ad-slot", String(stickySlot).trim());
+        }
         bar.insertBefore(ins, bar.querySelector("#pn-sticky-sponsor-fallback"));
       }
       if (ins && !ins.getAttribute("data-adsbygoogle-status") && ins.offsetWidth >= 300) {
@@ -1102,6 +1155,7 @@
         try {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         } catch (_) {}
+        scheduleAdFallbackCheck(bar, ins);
       }
     }
   }
