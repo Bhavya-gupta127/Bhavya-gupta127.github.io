@@ -3,31 +3,40 @@ const CACHE_NAME = "charades-rush-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./words.js",
-  "./app.js",
+  "./styles.css?v=2",
+  "./words.js?v=2",
+  "./app.js?v=2",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "/ads-engine.js"
+  "/ads-engine.js?v=2"
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
   self.skipWaiting();
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS).catch(() => {})));
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match("./index.html")))
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.status === 200 && url.origin === self.location.origin) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request).then((res) => res || caches.match("./index.html")))
   );
 });

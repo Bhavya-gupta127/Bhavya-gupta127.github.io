@@ -1,10 +1,10 @@
-// Fact or Cap: Bluff Trivia — PWA Service Worker v3.3
+// Fact or Cap: Bluff Trivia — PWA Service Worker v3.4
 const CACHE_NAME = "factorcap-pwa-v8";
 const ASSETS = [
   "/fact-or-cap/",
   "/fact-or-cap/index.html",
-  "/fact-or-cap/styles.min.css?v=3.3",
-  "/fact-or-cap/app.min.js?v=3.3",
+  "/fact-or-cap/styles.min.css?v=3.4",
+  "/fact-or-cap/app.min.js?v=3.4",
   "/fact-or-cap/manifest.json",
   "/fact-or-cap/icon-192.png",
   "/fact-or-cap/icon-512.png",

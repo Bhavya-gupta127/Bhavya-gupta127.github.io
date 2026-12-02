@@ -1,10 +1,10 @@
-// Paranoia & Most Likely To: Exposed — PWA Service Worker v5.0
+// Paranoia & Most Likely To: Exposed — PWA Service Worker v6.0
 const CACHE_NAME = "paranoia-pwa-v6";
 const ASSETS = [
   "/paranoia/",
   "/paranoia/index.html",
-  "/paranoia/styles.min.css?v=5",
-  "/paranoia/app.min.js?v=5",
+  "/paranoia/styles.min.css?v=6",
+  "/paranoia/app.min.js?v=6",
   "/paranoia/manifest.json",
   "/paranoia/icon-192.png",
   "/paranoia/icon-512.png",

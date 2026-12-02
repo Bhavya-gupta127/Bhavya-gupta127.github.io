@@ -817,6 +817,15 @@ body.tv-board-mode .app-shell {
   .m-sub {
     font-size: 0.58rem;
   }
+  .section-label {
+    font-size: 0.66rem;
+    gap: 6px;
+  }
+  #selected-deck-badge {
+    font-size: 0.66rem !important;
+    white-space: nowrap;
+  }
+  .pn-seo-game-guide {
+    margin-top: 4.25rem !important;
+  }
 }
-
-

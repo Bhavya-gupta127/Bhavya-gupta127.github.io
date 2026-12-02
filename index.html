@@ -1360,6 +1360,80 @@
       transform: scale(1.04);
     }
 
+    @media (min-width: 960px) and (max-height: 940px) {
+      .hud-inner {
+        padding: 0.48rem 1.25rem;
+      }
+      .logo-crest {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+      }
+      .logo-crest-inner {
+        width: 33px;
+        height: 33px;
+        border-radius: 9px;
+      }
+      .logo-svg {
+        width: 22px;
+        height: 22px;
+      }
+      .logo-main {
+        font-size: 1.2rem;
+      }
+      main.arcade-stage {
+        padding: 0.6rem 1.25rem 2.5rem;
+      }
+      .arcade-deck-bar {
+        margin-bottom: 0.55rem;
+      }
+      .games-deck-grid {
+        gap: 0.85rem;
+      }
+      .cartridge-art {
+        height: 92px;
+      }
+      .cartridge-body {
+        padding: 0.6rem 0.85rem 0.68rem;
+        gap: 0.35rem;
+      }
+      .game-app-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .game-title-wrap h2 {
+        font-size: 1.08rem;
+      }
+      .game-hook {
+        font-size: 0.72rem;
+        margin-top: 0.08rem;
+      }
+      .game-meta-pills {
+        flex-wrap: nowrap;
+        overflow: hidden;
+        gap: 0.28rem;
+      }
+      .meta-pill {
+        font-size: 0.62rem;
+        padding: 0.16rem 0.44rem;
+      }
+      .cartridge-footer {
+        padding-top: 0.42rem;
+      }
+      .btn-launch-game {
+        padding: 0.48rem 0.9rem;
+        font-size: 0.82rem;
+        border-radius: 10px;
+      }
+      .cookie-consent-bar {
+        padding: 0.5rem 1.15rem;
+      }
+      .cookie-consent-text {
+        font-size: 0.76rem;
+      }
+    }
+
     @media (max-width: 960px) {
       .games-deck-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1488,8 +1562,9 @@
         display: none;
       }
       .game-title-wrap h2 {
-        font-size: 0.88rem;
-        line-height: 1.12;
+        font-size: 0.8rem;
+        letter-spacing: -0.02em;
+        line-height: 1.14;
       }
       /* Hide subtitle hook on mobile 2-col to avoid text congestion */
       .game-hook {
@@ -2210,9 +2285,9 @@
     <button type="button" class="btn-cookie-accept" id="btn-cookie-accept">Accept &amp; Continue</button>
   </div>
 
-  <script src="./qr-engine.min.js"></script>
-  <script src="./games.js"></script>
-  <script src="./ads-engine.js" defer></script>
+  <script src="./qr-engine.min.js?v=20261202c"></script>
+  <script src="./games.js?v=20261202c"></script>
+  <script src="./ads-engine.js?v=20261202c" defer></script>
   <script>
     // ==========================================
     // 1. ARCADE SYNTH UI SOUND FX (WebAudio API)
