@@ -413,15 +413,15 @@
       "  color: #10d796;",
       "  box-shadow: none;",
       "}",
-      /* Desktop-only floating VIP pill on Setup/Landing (hidden on <768px so mobile layout is 100% untouched) */
+      /* Non-overlapping in-flow Bonus Pack row below Setup/Lobby CTA */
       "#pn-desktop-vip-fab {",
-      "  position: fixed;",
-      "  bottom: 16px;",
-      "  right: 16px;",
-      "  z-index: 84;",
-      "}",
-      "@media (max-width: 767px) {",
-      "  #pn-desktop-vip-fab { display: none !important; }",
+      "  position: relative;",
+      "  width: 100%;",
+      "  margin: 10px auto 4px;",
+      "  text-align: center;",
+      "  display: flex;",
+      "  justify-content: center;",
+      "  z-index: 2;",
       "}",
       "body.tv-board-mode #pn-desktop-vip-fab { display: none !important; }",
       /* Rewarded Ad / Sponsor Break Overlay Modal */
@@ -940,7 +940,11 @@
       "screen-poll",
       "screen-countdown",
       "screen-play",
-      "screen-round-results"
+      "screen-round-results",
+      "screen-write",
+      "screen-vote",
+      "screen-reveal",
+      "screen-board"
     ];
     for (var i = 0; i < gameplayIds.length; i++) {
       var el = document.getElementById(gameplayIds[i]);
@@ -971,7 +975,7 @@
     if (isActiveGameplayScreen()) return false;
     if (document.body.classList.contains("tv-board-mode")) return false;
 
-    var gameOver = document.getElementById("screen-gameover");
+    var gameOver = document.getElementById("screen-gameover") || document.getElementById("screen-summary");
     if (gameOver && gameOver.classList.contains("active")) return false;
 
     if (!hasBottomClearanceForSticky()) return false;
@@ -989,7 +993,7 @@
   function syncAdVisibilityByScreen() {
     var bar = ensureStickyAnchorBanner();
     var inGameplay = isActiveGameplayScreen();
-    var gameOverEl = document.getElementById("screen-gameover");
+    var gameOverEl = document.getElementById("screen-gameover") || document.getElementById("screen-summary");
     var inGameOver = !!(gameOverEl && gameOverEl.classList.contains("active"));
     var landingEl = document.getElementById("screen-landing");
     var inLanding = !!(landingEl && landingEl.classList.contains("active"));
@@ -997,10 +1001,12 @@
     // Initialize visible in-page ad slots (Hub #ad-container, Game Over slots, Desktop Setup slots)
     initVisibleInPageAdSlots();
 
-    // Desktop floating Bonus pill: show ONLY on Setup/Lobby, hide on Landing, Gameplay & Game Over
+    // In-flow Setup/Lobby Bonus pill: show ONLY when Setup/Lobby is active and Family Mode is OFF
     var fab = document.getElementById("pn-desktop-vip-fab");
     if (fab) {
-      var desiredDisplay = isFamilyModeActive() || inLanding || inGameplay || inGameOver ? "none" : "";
+      var setupHost = document.getElementById("screen-setup") || document.getElementById("screen-lobby");
+      var inSetup = !!(setupHost && setupHost.classList.contains("active"));
+      var desiredDisplay = isFamilyModeActive() || !inSetup || inGameplay || inGameOver ? "none" : "flex";
       if (fab.style.display !== desiredDisplay) {
         fab.style.display = desiredDisplay;
       }
@@ -1050,7 +1056,7 @@
   var lastGameOverSeen = false;
 
   function checkGameOverTransition() {
-    var go = document.getElementById("screen-gameover");
+    var go = document.getElementById("screen-gameover") || document.getElementById("screen-summary");
     var isNowActive = !!(go && go.classList.contains("active"));
     if (isNowActive && !lastGameOverSeen) {
       try {
@@ -1091,7 +1097,7 @@
   }
 
   // =========================================================================
-  // 8. INJECT BONUS PACK TRIGGERS INTO HUB, RULES MODALS & SETUP FAB
+  // 8. INJECT BONUS PACK TRIGGERS INTO HUB, RULES MODALS & SETUP CONTAINER
   // =========================================================================
   function createVipButtonElement() {
     var btn = document.createElement("button");
@@ -1162,13 +1168,13 @@
       }
     });
 
-    // Mount desktop FAB ONLY inside actual game apps (never on editorial SEO/legal pages)
-    var isGameApp = !!(document.getElementById("screen-setup") || document.getElementById("screen-lobby"));
-    if (isGameApp && !document.getElementById("pn-desktop-vip-fab") && !hubSlot) {
+    // Mount Bonus pill in-flow inside #screen-setup or #screen-lobby (zero button overlap on all screen sizes!)
+    var setupContainer = document.getElementById("screen-setup") || document.getElementById("screen-lobby");
+    if (setupContainer && !document.getElementById("pn-desktop-vip-fab") && !hubSlot) {
       var fab = document.createElement("div");
       fab.id = "pn-desktop-vip-fab";
       fab.appendChild(createVipButtonElement());
-      document.body.appendChild(fab);
+      setupContainer.appendChild(fab);
     }
   }
 

@@ -1,5 +1,5 @@
 // Paranoia & Most Likely To: Exposed — PWA Service Worker v5.0
-const CACHE_NAME = "paranoia-pwa-v5";
+const CACHE_NAME = "paranoia-pwa-v6";
 const ASSETS = [
   "/paranoia/",
   "/paranoia/index.html",

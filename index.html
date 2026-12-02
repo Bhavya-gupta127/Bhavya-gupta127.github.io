@@ -1422,22 +1422,35 @@
       .tv-mode-toggle-pill {
         display: none !important;
       }
-      /* Fix UI-002: All 4 Category Tabs Fit 100% Inside 390px Without Clipping */
+      /* Fix UI-002: All Category Tabs Fit 100% Inside 320px-390px With >=28px Tap Height */
       .deck-tabs {
         width: 100%;
         justify-content: space-between;
         gap: 0.2rem;
         padding: 0.2rem;
         border-radius: 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
+      .deck-tabs::-webkit-scrollbar { display: none; }
       .deck-tab {
-        font-size: 0.63rem;
-        padding: 0.28rem 0.36rem;
+        font-size: 0.62rem;
+        min-height: 28px;
+        padding: 0.32rem 0.32rem;
         flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
         white-space: nowrap;
         letter-spacing: 0.01em;
       }
+    }
+    @media (max-width: 365px) {
+      .deck-tabs { gap: 0.14rem; padding: 0.16rem; }
+      .deck-tab { font-size: 0.56rem; min-width: 30px; padding: 0.3rem 0.28rem; letter-spacing: 0; }
+    }
+    @media (max-width: 640px) {
       /* 2-Column Ultra-Clean Arcade Grid on Mobile (UI-UX Lead Master Standard) */
       .games-deck-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1757,6 +1770,27 @@
     @media (max-width: 780px) {
       .hub-top-nav { display: none; }
       .hub-guides-pill-mobile { display: inline-flex; }
+    }
+    @media (max-width: 440px) {
+      .logo-wordmark { display: none !important; }
+      .hud-controls { gap: 0.35rem; }
+      .hub-guides-pill-mobile {
+        height: 34px;
+        padding: 0 9px;
+        font-size: 0.72rem;
+      }
+    }
+    .modal-backdrop {
+      padding: 0.85rem;
+      overflow-y: auto;
+    }
+    .modal-card,
+    .leave-warning-card {
+      max-width: min(380px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: 1.25rem 1.05rem;
+      box-sizing: border-box;
     }
     .hub-library-grid {
       display: grid;

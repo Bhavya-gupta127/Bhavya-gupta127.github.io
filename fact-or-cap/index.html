@@ -34,6 +34,7 @@ if (!window.PN_FACTORCAP_READ_ONLY) {
 const ads = document.createElement("script");
 ads.async = true;
 ads.crossOrigin = "anonymous";
+ads.setAttribute("data-ad-frequency-hint", "180s");
 ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5935694635631350";
 document.head.appendChild(ads);
 }

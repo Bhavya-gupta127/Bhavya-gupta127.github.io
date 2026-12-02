@@ -1,10 +1,10 @@
-// Wavelength (Mind Sync) — PWA Service Worker v6.0
-const CACHE_NAME = "wavelength-pwa-v6";
+// Wavelength (Mind Sync) — PWA Service Worker v7.0
+const CACHE_NAME = "wavelength-pwa-v8";
 const ASSETS = [
   "/wavelength/",
   "/wavelength/index.html",
-  "/wavelength/styles.min.css?v=6",
-  "/wavelength/app.min.js?v=6",
+  "/wavelength/styles.min.css?v=7",
+  "/wavelength/app.min.js?v=7",
   "/wavelength/manifest.json",
   "/wavelength/icon-192.png",
   "/wavelength/icon-512.png",

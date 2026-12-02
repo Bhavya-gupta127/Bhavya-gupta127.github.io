@@ -1,5 +1,5 @@
 // Secret Dictator — PWA Service Worker v7.0
-const CACHE_NAME = "secret-dictator-pwa-v7";
+const CACHE_NAME = "secret-dictator-pwa-v8";
 const ASSETS = [
   "./",
   "./index.html",

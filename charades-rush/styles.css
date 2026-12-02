@@ -774,3 +774,49 @@ body.tv-board-mode .app-shell {
   }
 }
 
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 0.5rem 0.65rem 1rem;
+  }
+  .brand-title-text {
+    display: none;
+  }
+  .brand-logo-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 0.98rem;
+  }
+  .header-left,
+  .header-right {
+    gap: 0.35rem;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .text-pill-btn {
+    min-height: 32px;
+    padding: 0 0.62rem;
+    font-size: 0.76rem;
+  }
+  .hero-card {
+    padding: 0.8rem 0.65rem;
+  }
+  .mode-grid {
+    gap: 0.3rem;
+  }
+  .mode-card {
+    padding: 0.45rem 0.25rem;
+    min-width: 0;
+  }
+  .m-name {
+    font-size: 0.72rem;
+  }
+  .m-sub {
+    font-size: 0.58rem;
+  }
+}
+
+
