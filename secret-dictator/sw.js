@@ -1,10 +1,10 @@
-// Secret Dictator — PWA Service Worker v8.0
-const CACHE_NAME = "secret-dictator-pwa-v8";
+// Secret Dictator — PWA Service Worker v9.0
+const CACHE_NAME = "secret-dictator-pwa-v9";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.min.css?v=8",
-  "./app.min.js?v=8",
+  "./styles.min.css?v=9",
+  "./app.min.js?v=9",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",

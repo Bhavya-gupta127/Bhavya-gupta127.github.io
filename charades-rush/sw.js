@@ -1,15 +1,15 @@
 
-const CACHE_NAME = "charades-rush-pwa-v2";
+const CACHE_NAME = "charades-rush-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2",
-  "./words.js?v=2",
-  "./app.js?v=2",
+  "./styles.css?v=3",
+  "./words.js?v=3",
+  "./app.js?v=3",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "/ads-engine.js?v=2"
+  "/ads-engine.js?v=3"
 ];
 
 self.addEventListener("install", (e) => {

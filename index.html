@@ -46,7 +46,7 @@
 
   <!-- Google AdSense Verification & Auto Ads -->
   <meta name="google-adsense-account" content="ca-pub-5935694635631350" />
-  <script async data-ad-frequency-hint="180s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5935694635631350" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5935694635631350" crossorigin="anonymous"></script>
 
   <!-- Fonts: Outfit (Arcade Display) + Plus Jakarta Sans (UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -137,13 +137,6 @@
           "minValue": 3,
           "maxValue": 20
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "ratingCount": "1840",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -166,13 +159,6 @@
           "@type": "QuantitativeValue",
           "minValue": 5,
           "maxValue": 10
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "ratingCount": "1420",
-          "bestRating": "5",
-          "worstRating": "1"
         },
         "offers": {
           "@type": "Offer",
@@ -197,13 +183,6 @@
           "minValue": 2,
           "maxValue": 20
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "ratingCount": "1150",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -218,7 +197,7 @@
         "url": "https://partynights.online/paranoia/",
         "image": "https://partynights.online/paranoia/og-banner.png",
         "description": "220+ spicy Desi & house party questions. Whisper a secret question, name someone out loud, and flip the 3D Coin of Fate—or vote in Most Likely To polls!",
-        "genre": ["Party Game", "Social Game", "Drinking Game Alternative", "Trivia & Poll"],
+        "genre": ["Party Game", "Social Game", "Icebreaker Game", "Trivia & Poll"],
         "playMode": "MultiPlayer",
         "applicationCategory": "GameApplication",
         "operatingSystem": "All (Web Browser, iOS, Android, TV)",
@@ -226,13 +205,6 @@
           "@type": "QuantitativeValue",
           "minValue": 3,
           "maxValue": 20
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "ratingCount": "1380",
-          "bestRating": "5",
-          "worstRating": "1"
         },
         "offers": {
           "@type": "Offer",
@@ -257,13 +229,6 @@
           "minValue": 2,
           "maxValue": 20
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "ratingCount": "980",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -286,13 +251,6 @@
           "@type": "QuantitativeValue",
           "minValue": 2,
           "maxValue": 20
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "ratingCount": "850",
-          "bestRating": "5",
-          "worstRating": "1"
         },
         "offers": {
           "@type": "Offer",
@@ -2018,20 +1976,209 @@
       </div>
     </div>
 
-    <!-- 3D GAME CARTRIDGES GRID (IMMEDIATELY ABOVE THE FOLD) -->
+    <!-- 3D GAME CARTRIDGES GRID (PRE-RENDERED FOR INSTANT SSR & CRAWLER INDEXING) -->
     <section aria-label="Playable Party Games">
-      <div class="games-deck-grid" id="games-grid"></div>
+      <div class="games-deck-grid" id="games-grid">
+        <a class="cartridge-card" data-game-id="mr-alien" href="/mr-alien/">
+          <div class="card-glare"></div>
+          <div class="cartridge-art">
+            <img class="cartridge-banner-img" src="./mr-alien/og-banner.png" alt="Mr. Alien Artwork" />
+            <div class="art-overlay-gradient"></div>
+            <div class="art-top-badges">
+              <span class="arcade-badge">🔥 Featured Hit</span>
+              <span class="player-count-tag">👥 3–20</span>
+            </div>
+          </div>
+          <div class="cartridge-body">
+            <div>
+              <div class="game-header-row">
+                <img class="game-app-icon" src="./mr-alien/icon-192.png" alt="Mr. Alien" width="44" height="44" />
+                <div class="game-title-wrap">
+                  <h2>Mr. Alien 👽</h2>
+                  <div class="game-hook">Expose the Hidden Impostor</div>
+                </div>
+              </div>
+              <div class="game-meta-pills" style="margin-top: 0.45rem;">
+                <span class="meta-pill">📱 1-Phone / Room</span>
+                <span class="meta-pill desktop-only">📺 TV Board</span>
+                <span class="meta-pill desktop-only">⏱️ 5–15 Mins</span>
+              </div>
+            </div>
+            <div class="cartridge-footer">
+              <span class="btn-launch-game">
+                <span>▶</span>
+                <span>PLAY</span>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a class="cartridge-card" data-game-id="secret-dictator" href="/secret-dictator/">
+          <div class="card-glare"></div>
+          <div class="cartridge-art">
+            <img class="cartridge-banner-img" src="./secret-dictator/og-banner.png" alt="Secret Dictator Artwork" />
+            <div class="art-overlay-gradient"></div>
+            <div class="art-top-badges">
+              <span class="arcade-badge">👑 Board Classic</span>
+              <span class="player-count-tag">👥 5–10</span>
+            </div>
+          </div>
+          <div class="cartridge-body">
+            <div>
+              <div class="game-header-row">
+                <img class="game-app-icon" src="./secret-dictator/icon-192.png" alt="Secret Dictator" width="44" height="44" />
+                <div class="game-title-wrap">
+                  <h2>Secret Dictator 👑</h2>
+                  <div class="game-hook">Pass Laws or Seize Power</div>
+                </div>
+              </div>
+              <div class="game-meta-pills" style="margin-top: 0.45rem;">
+                <span class="meta-pill">📱 1-Phone / Room</span>
+                <span class="meta-pill desktop-only">📺 TV Board</span>
+                <span class="meta-pill desktop-only">⏱️ 15–30 Mins</span>
+              </div>
+            </div>
+            <div class="cartridge-footer">
+              <span class="btn-launch-game">
+                <span>▶</span>
+                <span>PLAY</span>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a class="cartridge-card" data-game-id="wavelength" href="/wavelength/">
+          <div class="card-glare"></div>
+          <div class="cartridge-art">
+            <img class="cartridge-banner-img" src="./wavelength/og-banner.png" alt="Wavelength (Mind Sync) Artwork" />
+            <div class="art-overlay-gradient"></div>
+            <div class="art-top-badges">
+              <span class="arcade-badge">🧠 Viral Party Hit</span>
+              <span class="player-count-tag">👥 2–20</span>
+            </div>
+          </div>
+          <div class="cartridge-body">
+            <div>
+              <div class="game-header-row">
+                <img class="game-app-icon" src="./wavelength/icon-192.png" alt="Wavelength (Mind Sync)" width="44" height="44" />
+                <div class="game-title-wrap">
+                  <h2>Wavelength 🧠</h2>
+                  <div class="game-hook">Dial In Your Squad's Mind</div>
+                </div>
+              </div>
+              <div class="game-meta-pills" style="margin-top: 0.45rem;">
+                <span class="meta-pill">📱 1-Phone / Room</span>
+                <span class="meta-pill desktop-only">📺 TV Board</span>
+                <span class="meta-pill desktop-only">⏱️ 5–15 Mins</span>
+              </div>
+            </div>
+            <div class="cartridge-footer">
+              <span class="btn-launch-game">
+                <span>▶</span>
+                <span>PLAY</span>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a class="cartridge-card" data-game-id="paranoia" href="/paranoia/">
+          <div class="card-glare"></div>
+          <div class="cartridge-art">
+            <img class="cartridge-banner-img" src="./paranoia/og-banner.png" alt="Paranoia: Exposed Artwork" />
+            <div class="art-overlay-gradient"></div>
+            <div class="art-top-badges">
+              <span class="arcade-badge">🪙 #1 Gen-Z Trend</span>
+              <span class="player-count-tag">👥 3–20</span>
+            </div>
+          </div>
+          <div class="cartridge-body">
+            <div>
+              <div class="game-header-row">
+                <img class="game-app-icon" src="./paranoia/icon-192.png" alt="Paranoia: Exposed" width="44" height="44" />
+                <div class="game-title-wrap">
+                  <h2>Paranoia: Exposed 🪙</h2>
+                  <div class="game-hook">Whisper, Flip & Expose Friends</div>
+                </div>
+              </div>
+              <div class="game-meta-pills" style="margin-top: 0.45rem;">
+                <span class="meta-pill">📱 1-Phone / Room</span>
+                <span class="meta-pill desktop-only">📺 TV Board</span>
+                <span class="meta-pill desktop-only">⏱️ 5–15 Mins</span>
+              </div>
+            </div>
+            <div class="cartridge-footer">
+              <span class="btn-launch-game">
+                <span>▶</span>
+                <span>PLAY</span>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a class="cartridge-card" data-game-id="charades-rush" href="/charades-rush/">
+          <div class="card-glare"></div>
+          <div class="cartridge-art">
+            <img class="cartridge-banner-img" src="./charades-rush/og-banner.png" alt="Charades Rush Artwork" />
+            <div class="art-overlay-gradient"></div>
+            <div class="art-top-badges">
+              <span class="arcade-badge">🎭 All-Ages Hit</span>
+              <span class="player-count-tag">👥 2–20</span>
+            </div>
+          </div>
+          <div class="cartridge-body">
+            <div>
+              <div class="game-header-row">
+                <img class="game-app-icon" src="./charades-rush/icon-192.png" alt="Charades Rush" width="44" height="44" />
+                <div class="game-title-wrap">
+                  <h2>Charades Rush 🎭</h2>
+                  <div class="game-hook">Forehead Tilt & Dumb Charades</div>
+                </div>
+              </div>
+              <div class="game-meta-pills" style="margin-top: 0.45rem;">
+                <span class="meta-pill">📱 1-Phone</span>
+                
+                <span class="meta-pill desktop-only">⏱️ 5–15 Mins</span>
+              </div>
+            </div>
+            <div class="cartridge-footer">
+              <span class="btn-launch-game">
+                <span>▶</span>
+                <span>PLAY</span>
+              </span>
+            </div>
+          </div>
+        </a>
+        <a class="cartridge-card" data-game-id="fact-or-cap" href="/fact-or-cap/">
+          <div class="card-glare"></div>
+          <div class="cartridge-art">
+            <img class="cartridge-banner-img" src="./fact-or-cap/og-banner.png" alt="Fact or Cap Artwork" />
+            <div class="art-overlay-gradient"></div>
+            <div class="art-top-badges">
+              <span class="arcade-badge">🧢 #1 Viral Bluff</span>
+              <span class="player-count-tag">👥 2–20</span>
+            </div>
+          </div>
+          <div class="cartridge-body">
+            <div>
+              <div class="game-header-row">
+                <img class="game-app-icon" src="./fact-or-cap/icon-192.png" alt="Fact or Cap" width="44" height="44" />
+                <div class="game-title-wrap">
+                  <h2>Fact or Cap 🧢</h2>
+                  <div class="game-hook">Bluff Your Squad with Crazy Lies</div>
+                </div>
+              </div>
+              <div class="game-meta-pills" style="margin-top: 0.45rem;">
+                <span class="meta-pill">📱 1-Phone / Room</span>
+                <span class="meta-pill desktop-only">📺 TV Board</span>
+                <span class="meta-pill desktop-only">⏱️ 8–15 Mins</span>
+              </div>
+            </div>
+            <div class="cartridge-footer">
+              <span class="btn-launch-game">
+                <span>▶</span>
+                <span>PLAY</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
     </section>
-
-    <!-- AdSense Slot (Strictly at bottom of lobby, never interrupting active rounds) -->
-    <div class="ad-slot" id="ad-container" style="margin-top: 1.5rem;">
-      <ins class="adsbygoogle"
-           style="display:block;width:100%;min-height:54px;"
-           data-ad-client="ca-pub-5935694635631350"
-           data-ad-slot="6252550056"
-           data-ad-format="horizontal"
-           data-full-width-responsive="false"></ins>
-    </div>
 
     <!-- High-Value Indexable Editorial Content for Players & Reviewers -->
     <section class="hub-editorial-guide" aria-label="About PartyNights Arcade & Party Hosting Guide">
@@ -2144,8 +2291,11 @@
       Open PartyNights.online on your smart TV, projector, or laptop to display the shared table board. Players scan the on-screen QR code with their phone cameras to use their smartphones as private, secret game controllers.</p>
 
       <p><strong>Is PartyNights.online family and kid friendly?</strong><br>
-      Yes. A 1-tap Family Mode toggle is available across all games, instantly filtering out any adult, spicy, or sensitive topics to ensure 100% clean entertainment for family gatherings and kids.</p>
+      Yes. A 1-tap Family Mode toggle is available across all games, instantly filtering out any mature or spicy topics to ensure 100% clean entertainment for family gatherings and kids.</p>
     </section>
+
+    <!-- Editorial AdSense Slot (Below 1,200+ words of publisher content & all 6 game cards) -->
+    <div class="ad-slot" id="ad-container" style="margin-top: 1.5rem;" aria-label="Advertisements"></div>
   </main>
 
   <!-- Invite / Squad Room QR Code Modal -->
@@ -2266,6 +2416,7 @@
             <a href="/contact/">Contact Support</a>
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms of Service</a>
+            <a href="#cookie-preferences" data-cookie-settings="1">Cookie Preferences</a>
             <a href="/sitemap.xml">XML Sitemap</a>
           </div>
         </div>
@@ -2277,17 +2428,20 @@
     </div>
   </footer>
 
-  <!-- GDPR / Google AdSense Cookie Consent Notice Banner -->
-  <div id="cookie-consent-banner" class="cookie-consent-bar" style="display: none;">
+  <!-- GDPR / Google Consent Mode v2 Cookie & Ad Preferences Banner -->
+  <div id="cookie-consent-banner" class="cookie-consent-bar" style="display: none;" role="region" aria-label="Cookie and advertising consent">
     <div class="cookie-consent-text">
-      🍪 <strong>Cookies &amp; Ad Transparency:</strong> PartyNights.online uses cookies and third-party advertising partners (Google AdSense) to keep our games 100% free with zero paywalls. Learn more in our <a href="/privacy/">Privacy Policy</a>.
+      🍪 <strong>Cookies &amp; Ad Privacy:</strong> PartyNights.online uses essential browser storage for gameplay and Google AdSense cookies to keep all games free. Choose <strong>Accept All</strong> or <strong>Essential Only</strong> (non-personalized ads). <a href="/privacy/">Privacy Policy</a>.
     </div>
-    <button type="button" class="btn-cookie-accept" id="btn-cookie-accept">Accept &amp; Continue</button>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <button type="button" id="btn-cookie-decline" style="background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22); padding: 8px 14px; font-size: 0.82rem; font-weight: 700; border-radius: 8px; cursor: pointer; white-space: nowrap;">Essential Only</button>
+      <button type="button" class="btn-cookie-accept" id="btn-cookie-accept">Accept All</button>
+    </div>
   </div>
 
-  <script src="./qr-engine.min.js?v=20261202c"></script>
-  <script src="./games.js?v=20261202c"></script>
-  <script src="./ads-engine.js?v=20261202c" defer></script>
+  <script src="./qr-engine.min.js?v=20261219a"></script>
+  <script src="./games.js?v=20261219a"></script>
+  <script src="./ads-engine.js?v=20261219a" defer></script>
   <script>
     // ==========================================
     // 1. ARCADE SYNTH UI SOUND FX (WebAudio API)
@@ -3227,26 +3381,6 @@
 
       window.addEventListener('storage', syncHubFamilyBtn);
       syncHubFamilyBtn();
-    })();
-
-    // Cookie Consent Banner (GDPR / Google AdSense Compliance)
-    (function () {
-      const banner = document.getElementById('cookie-consent-banner');
-      const btn = document.getElementById('btn-cookie-accept');
-      if (!banner || !btn) return;
-      try {
-        if (!localStorage.getItem('pn_cookie_consent_v1')) {
-          banner.style.display = 'flex';
-        }
-      } catch (_e) {
-        banner.style.display = 'flex';
-      }
-      btn.addEventListener('click', function () {
-        try {
-          localStorage.setItem('pn_cookie_consent_v1', '1');
-        } catch (_e) {}
-        banner.style.display = 'none';
-      });
     })();
   </script>
 </body>

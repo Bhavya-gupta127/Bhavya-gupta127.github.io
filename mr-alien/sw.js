@@ -1,16 +1,16 @@
-// Mr. Alien — PWA Service Worker v13.2
-const CACHE_NAME = "mr-alien-pwa-v13-2";
+// Mr. Alien — PWA Service Worker v13.3
+const CACHE_NAME = "mr-alien-pwa-v13-3";
 const ASSETS = [
   "/mr-alien/",
   "/mr-alien/index.html",
-  "/mr-alien/styles.min.css?v=13.2",
-  "/mr-alien/app.min.js?v=13.2",
+  "/mr-alien/styles.min.css?v=13.3",
+  "/mr-alien/app.min.js?v=13.3",
   "/mr-alien/manifest.json",
   "/mr-alien/icon-192.png",
   "/mr-alien/icon-512.png",
   "/mr-alien/apple-touch-icon.png",
   "/mr-alien/qr-engine.min.js",
-  "/ads-engine.js?v=13.2"
+  "/ads-engine.js?v=13.3"
 ];
 
 self.addEventListener("install", (event) => {
